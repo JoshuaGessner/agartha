@@ -1,0 +1,35 @@
+# Characters, animation, and scalability
+
+Status: user-directed design and integration plan; no MetaHuman, animation sample, settings menu, or gameplay character has been integrated or verified yet. See [asset intake](asset-intake.md) for asset records and [production and verification](production-and-verification.md) for project-level test evidence.
+
+## Character and first-person presentation
+
+Use MetaHumans as the character foundation, with a convincing first-person experience and full characters visible to other players. Start with one representative expedition character and equipment; defer broad customization until the core presentation works. Retain project-owned configuration and extensions separately from imported content where practical.
+
+Prototype a full-body approach and compare it against a dedicated first-person arms/body representation using the same movement and gameplay state. Select based on measured camera comfort, animation quality, equipment alignment, shadows, multiplayer consistency, asset complexity and performance. Either implementation must support visible hands and relevant gear, looking down toward the body where practical, and natural interactions without obstructing the view. Keep camera orientation responsive to input; do not force head bob or excessive camera shake. Provide field-of-view, camera movement and motion-sickness options within tested limits.
+
+Test standing, crouching, climbing, looking sharply up and down, inspecting items, equipment use, narrow spaces and view through obstacles. Check camera clipping, missing body parts, self-shadows, hand/rope alignment, eye height, clothing and equipment penetration. Verify what another player sees separately from the local view and ensure visual substitutions or lower animation detail never change authoritative interaction or traversal state. Avoid assuming the first-person mesh or its shadow matches another player's view until tested.
+
+## Animation foundation
+
+Use Epic's [Game Animation Sample](https://dev.epicgames.com/documentation/unreal-engine/game-animation-sample-project-in-unreal-engine) as the intended starting point for animation research and selectively reusable assets/systems, subject to its actual version, dependencies and applicable license terms. The sample demonstrates a third-person, capsule-driven character using motion matching; it is not already a first-person or cooperative climbing system. Compare it with simpler alternatives when integrating: first-person responsiveness, network behavior, retargeting fidelity, memory and CPU cost matter as much as animation detail.
+
+Create or install the sample as a separate project, inspect its engine version and required plugins, and test a representative MetaHuman retarget before migrating a small dependency-complete subset through Unreal's asset migration workflow. Track imported assets, modifications and licenses. Do not copy all sample content or overwrite project assets by default. Prototype movement, transitions, hand placement, equipment, mantling and climbing incrementally; treat ropes, authoritative movement, latency and shared interactions as separate gameplay problems. Verify locomotion in solo, listen-server host and remote client at varied latency and frame rates.
+
+## Graphics and character quality
+
+Expose quality presets plus independent settings where supported: resolution, display mode, frame-rate limit, VSync, resolution scaling/upscaling where available, view distance, textures, shadows, global illumination, reflections, effects, foliage, post-processing, animation/character quality and motion blur. Persist settings locally, apply changes correctly, indicate restart requirements when real, provide a reset option, and safely revert unconfirmed display changes. Do not promise support for an upscaler or rendering feature until its platform, plugin and behavior are verified. Keep player comfort settings independent of visual quality.
+
+Use Unreal scalability groups as a foundation, then tune against actual supported hardware. Character quality should use MetaHuman's [LODSync](https://dev.epicgames.com/documentation/metahuman/lodsync-component-for-unreal-engine) to coordinate components: retain automatic screen-size-based switching and evaluate different minimum LODs by quality tier rather than forcing the same fixed LOD at every distance. Evaluate texture limits, material features, facial rig evaluation, groom/card alternatives, animation update rates and visibility-based ticking separately. Check that every character has a valid hair-card or mesh fallback before enabling it. Preserve hands and close-up inspection quality where budget permits; test local and remote characters separately. Do not assign final LOD numbers before asset and hardware measurements.
+
+Test jungle settings together with characters: foliage density, shadows, lighting, shader complexity, streaming, memory and upscaling interact. Critical landmarks, route cues, clues, collision and gameplay-relevant vegetation must remain consistent and readable as cosmetic quality changes. PCG and foliage density controls must not remove gameplay-critical content. Evaluate lighting and shadow fallbacks on lower tiers rather than assuming Lumen, Nanite, ray tracing or another high-end feature is available everywhere. Unreal's [scalability reference](https://dev.epicgames.com/documentation/unreal-engine/scalability-reference-for-unreal-engine) and [MetaHuman configuration guidance](https://dev.epicgames.com/documentation/en-us/metahuman/requirements-and-configuration-settings-for-metahumans-in-unreal-engine) are starting points, not performance guarantees.
+
+## Validation and acceptance
+
+1. Confirm the selected sample and MetaHuman content, engine version, plugin dependencies and licenses in the asset inventory. Keep original projects intact.
+2. In a representative jungle scene, compare first-person and remote views through movement and interactions. Record visual issues and comfort feedback at different FOVs and frame rates.
+3. Verify settings apply, persist, reset and recover safely from unsupported display modes. Test each supported tier in a packaged build and after restart; cosmetic changes must not change collisions, saves, multiplayer state or puzzle visibility.
+4. Profile one to four visible characters and representative vegetation on an agreed minimum, recommended and high-end Windows hardware matrix. Record CPU/GPU frame time, memory and streaming, settings, scene, resolution and frame-time spikes. Establish quality and performance targets from measurements; a Mac editor test is not a Windows result.
+5. Recheck animation retargeting, skinning, hair fallback and equipment placement across quality tiers and LOD transitions. Verify low settings remain visually coherent and usable, not merely faster.
+
+The supported minimum hardware and frame-rate targets remain open until representative assets and a Windows test environment are available. Hardware coverage and defects must be reported honestly; no present setup establishes a performance floor.

@@ -1,0 +1,19 @@
+.DS_Store
+.vs/
+.vscode/
+Binaries/
+DerivedDataCache/
+Intermediate/
+Saved/
+*.sln
+*.suo
+*.xcworkspace/
+*.xcodeproj/
+
+# Third-party packs are excluded while the repository is public and their
+# redistribution terms have not been verified. They remain on disk.
+/Content/Abandonned_Temple/
+/Content/Egyptian_Temple_kit/
+/Content/Jungle_Ruins_Kit/
+/Content/__ExternalActors__/
+/Content/__ExternalObjects__/
