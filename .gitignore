@@ -15,5 +15,7 @@ Saved/
 /Content/Abandonned_Temple/
 /Content/Egyptian_Temple_kit/
 /Content/Jungle_Ruins_Kit/
-/Content/__ExternalActors__/
-/Content/__ExternalObjects__/
+/Content/__ExternalActors__/*
+!/Content/__ExternalActors__/ForgottenPlaces/
+/Content/__ExternalObjects__/*
+!/Content/__ExternalObjects__/ForgottenPlaces/
